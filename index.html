@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07050a">
+  <title>圣诞快乐 · Merry Christmas</title>
+  <style>
+    :root { color-scheme: dark; background: #07050a; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: #f6dce9;
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(ellipse at 50% 86%, #160b18, #0a060e 47%, #060509 83%);
+    }
+    #sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .stage {
+      position: relative;
+      width: min(100vw, calc(100svh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      container-type: inline-size;
+      --u: 0.078125cqw;
+    }
+    .code {
+      position: absolute;
+      left: 2.5%;
+      top: 7%;
+      width: 20%;
+      font: calc(15 * var(--u)) / 1.58 "Courier Prime", "Courier New", monospace;
+      letter-spacing: .01em;
+      color: #a395a6;
+    }
+    .code-title {
+      margin: 0 0 calc(13 * var(--u));
+      padding-bottom: calc(8 * var(--u));
+      font-size: calc(17 * var(--u));
+      color: #c6b6c5;
+      border-bottom: 1px solid #e7b1ce28;
+      background: linear-gradient(90deg, #ea9ec8, #fbf0f7) left bottom / 33% 1px no-repeat;
+    }
+    .code ol { margin: 0; padding: 0; list-style: none; counter-reset: line; }
+    .code li { position: relative; min-height: 1.58em; padding-left: 1.9em; counter-increment: line; }
+    .code li::before {
+      position: absolute;
+      left: 0;
+      width: 1.25em;
+      text-align: right;
+      content: counter(line);
+      color: #756c7a;
+    }
+    .code li.pending { visibility: hidden; }
+    .code .current { box-shadow: -1px 0 #f6b0db; }
+    .code code { white-space: pre; font: inherit; }
+    .kw { color: #de9fc3; }
+    .fn { color: #bcd5ce; }
+    .str { color: #e6bda9; }
+    .comment { color: #9a8b9c; }
+    .message {
+      position: absolute;
+      top: 15.9%;
+      left: 65.6%;
+      width: 32.7%;
+      text-shadow: 0 0 .75em #eb97c264;
+      font-family: KaiTi, STKaiti, "Kaiti SC", "Songti SC", serif;
+    }
+    .message > * { opacity: 0; transform: translateY(.25em); }
+    .message h1 {
+      margin: 0 0 .43em;
+      color: #f5d9e8;
+      font: 400 calc(73 * var(--u)) / 1.05 Explora, "French Script MT", "Snell Roundhand", "Segoe Script", "Apple Chancery", cursive;
+      white-space: nowrap;
+    }
+    .message p {
+      margin: 0 0 0 .4em;
+      font-size: calc(23 * var(--u));
+      line-height: 1.58;
+      white-space: nowrap;
+    }
+    .message .to {
+      margin-bottom: .72em;
+      color: #efbad6;
+      font-size: calc(29 * var(--u));
+    }
+    .replay {
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      gap: .45em;
+      min-height: 44px;
+      padding: 0 .9em;
+      border: 1px solid #f3bbdc46;
+      border-radius: 100vw;
+      background: #160d18dd;
+      color: #f1cedf;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s, background .2s;
+    }
+    .replay.ready, .replay:focus-visible { opacity: 1; pointer-events: auto; }
+    .replay:hover { background: #322034; }
+    .replay .arrow { font-size: 1.3em; line-height: 1; }
+    @media (max-aspect-ratio: 1 / 1) {
+      .stage { width: min(100vw, calc(100svh * 4 / 7)); aspect-ratio: 4 / 7; --u: 0.208333cqw; }
+      .code { display: none; }
+      .message { top: 63.3%; left: 0; width: 100%; text-align: center; }
+      .message h1 { margin: 0 0 .21em; font-size: calc(63 * var(--u)); }
+      .message p { margin-left: 0; font-size: calc(21 * var(--u)); }
+      .message .to { margin-bottom: .38em; font-size: calc(24 * var(--u)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .replay { display: none; } }
+  </style>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main class="stage">
+    <div class="code" aria-hidden="true">
+      <p class="code-title">noel.js</p>
+      <ol>
+        <li><code class="comment">// Christmas Eve</code></li>
+        <li><code><span class="kw">const</span> tree = <span class="kw">new</span> <span class="fn">Pine</span>();</code></li>
+        <li></li>
+        <li><code><span class="kw">const</span> light = gift.<span class="fn">open</span>();</code></li>
+        <li><code><span class="kw">await</span> light.<span class="fn">spiral</span>();</code></li>
+        <li><code><span class="kw">const</span> dust = light.<span class="fn">scatter</span>();</code></li>
+        <li><code><span class="kw">await</span> dust.<span class="fn">gather</span>();</code></li>
+        <li></li>
+        <li><code>tree.<span class="fn">formFrom</span>(dust);</code></li>
+        <li></li>
+        <li><code><span class="kw">await</span> dust.<span class="fn">trace</span>(ribbon);</code></li>
+        <li><code>tree.tip = <span class="fn">heart</span>(dust);</code></li>
+        <li><code><span class="fn">write</span>(<span class="str">"Merry Christmas"</span>);</code></li>
+      </ol>
+    </div>
+    <section class="message" aria-labelledby="title">
+      <h1 id="title" lang="en">Merry Christmas</h1>
+      <p class="to">TO：亲爱的你</p>
+      <p>圣诞快乐！<br>但愿这个冬天，爱与好运同在，<br>在无法预料的未来里，<br>我们平安就好。<br>祝眉目舒展，顺问冬安。</p>
+    </section>
+  </main>
+  <button class="replay" type="button" tabindex="-1"><span class="arrow" aria-hidden="true">↻</span>重新播放</button>
+  <noscript><style>.message > * { opacity: 1; transform: none; } .code { display: none; }</style></noscript>
+  <script>
+    "use strict";
+
+    const canvas = document.querySelector("#sky");
+    const ctx = canvas.getContext("2d", { alpha: true });
+    const stage = document.querySelector(".stage");
+    const lines = [...document.querySelectorAll(".code li")];
+    const message = [...document.querySelector(".message").children];
+    const replay = document.querySelector(".replay");
+    const portrait = matchMedia("(max-aspect-ratio: 1 / 1)");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const TAU = Math.PI * 2;
+    const lineAt = [0, .45, .45, .98, 1.55, 3.52, 4.72, 4.72, 5.6, 5.6, 8.13, 9.94, 11.12];
+    let seed = 241224;
+
+    function random() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
+    const clamp = value => Math.max(0, Math.min(1, value));
+    const mix = (a, b, value) => a + (b - a) * value;
+    const spread = () => random() + random() + random() - 1.5;
+    const progress = (time, start, end) => clamp((time - start) / (end - start));
+    const ease = value => value * value * (3 - 2 * value);
+
+    function makeGlow(tint, stops) {
+      const sprite = document.createElement("canvas");
+      sprite.width = sprite.height = 64;
+      const paint = sprite.getContext("2d");
+      const gradient = paint.createRadialGradient(32, 32, 0, 32, 32, 32);
+      for (const [offset, alpha] of stops) {
+        gradient.addColorStop(offset, `rgba(${tint},${alpha})`);
+      }
+      paint.fillStyle = gradient;
+      paint.fillRect(0, 0, 64, 64);
+      return sprite;
+    }
+
+    const coreStops = [[0, 1], [.22, .98], [.43, .52], [.72, .105], [1, 0]];
+    const stars = [
+      makeGlow("255,225,243", coreStops),
+      makeGlow("244,158,220", coreStops),
+      makeGlow("249,240,255", coreStops),
+      makeGlow("222,197,250", coreStops)
+    ];
+    const bloom = makeGlow("255,119,200", [[0, .76], [.16, .37], [.46, .095], [1, 0]]);
+    const light = makeGlow("255,235,250", [[0, 1], [.09, .99], [.22, .46], [.5, .09], [1, 0]]);
+    const reflected = makeGlow("231,125,174", [[0, .46], [.18, .27], [.46, .088], [1, 0]]);
+    const skyDots = Array.from({ length: 1300 }, () => ({
+      x: random(), y: random(), phase: random() * TAU,
+      size: .85 + random() ** 3.45 * 5.25,
+      alpha: .12 + random() ** 1.85 * .62,
+      speed: 1.6 + random() ** 3 * 17,
+      tint: Math.floor(random() * stars.length)
+    }));
+
+    const branches = Array.from({ length: 14700 }, () => {
+      const level = random() ** .62;
+      const angle = random() * TAU;
+      const tier = (level * 8.38 + .07 * Math.sin(angle * 3 + level * 29)) % 1;
+      const outline = .77 + .25 * (tier ** 1.55);
+      const needle = .63 + .37 * random() ** .31;
+      const radius = (level ** .94) * outline * needle * (1 + .064 * spread());
+      return {
+        level, x: Math.cos(angle) * radius, z: Math.sin(angle) * radius,
+        rise: spread() * (.027 + .026 * level), seedX: spread(), seedZ: spread(),
+        phase: random() * TAU, size: 1.25 + random() ** 3.3 * 5.75,
+        alpha: .36 + random() ** 1.18 * .66, tint: Math.floor(random() * stars.length)
+      };
+    });
+
+    const ribbon = Array.from({ length: 5200 }, (_, index) => ({
+      t: index / 5200, radius: spread(), y: spread(), turn: spread(),
+      phase: random() * TAU, size: 1.8 + random() ** 2.35 * 5.8,
+      alpha: .36 + random() * .66, tint: random() < .65 ? 1 : 0
+    }));
+
+    function heartEdge(angle) {
+      return [
+        16 * Math.sin(angle) ** 3,
+        -(13 * Math.cos(angle) - 5 * Math.cos(2 * angle)
+          - 2 * Math.cos(3 * angle) - Math.cos(4 * angle))
+      ];
+    }
+
+    const heartPath = new Path2D();
+    heartPath.moveTo(...heartEdge(0));
+    for (let index = 1; index < 128; index++) {
+      heartPath.lineTo(...heartEdge(TAU * index / 128));
+    }
+    heartPath.closePath();
+    const heart = Array.from({ length: 1250 }, (_, index) => {
+      let x, y;
+      if (index % 4 === 0) {
+        [x, y] = heartEdge(random() * TAU);
+        x += spread() * .8;
+        y += spread() * .8;
+      } else {
+        do {
+          x = 32 * random() - 16;
+          y = 30 * random() - 12;
+        } while (!ctx.isPointInPath(heartPath, x, y));
+      }
+      return {
+        x, y: y + 1.1,
+        phase: random() * TAU, size: 1.6 + random() ** 2.15 * 3.25,
+        alpha: .42 + random() * .61, tint: index % 4 === 0 ? 0 : 1,
+        reveal: .18 + random() * .56
+      };
+    });
+
+    const floorDust = Array.from({ length: 2300 }, () => ({
+      angle: random() * TAU, radius: random() ** .64,
+      height: spread(), phase: random() * TAU, speed: .22 + random() * .6,
+      size: 1 + random() ** 4 * 3.6, tint: random() < .68 ? 1 : 0
+    }));
+    const trails = Array.from({ length: 640 }, (_, index) => ({
+      behind: index / 640, x: spread(), y: spread(), phase: random() * TAU
+    }));
+
+    const landscape = { width: 1280, height: 720, x: 640, top: 112, base: 652, radius: 236, giftY: 688, heart: 2.3 };
+    const vertical = { width: 480, height: 840, x: 240, top: 101, base: 489, radius: 168, giftY: 507, heart: 1.75 };
+    let scene, offsetX, offsetY, viewWidth, viewHeight, viewX, viewY, pixelUnit;
+    let animationStart = null;
+    let frameId = 0;
+    let shownLine = -1;
+    let replayReady = false;
+
+    function resize() {
+      const bounds = canvas.getBoundingClientRect();
+      const stageBounds = stage.getBoundingClientRect();
+      scene = portrait.matches ? vertical : landscape;
+      const density = Math.min(devicePixelRatio || 1, 1.65);
+      canvas.width = Math.round(bounds.width * density);
+      canvas.height = Math.round(bounds.height * density);
+      offsetX = stageBounds.left * density;
+      offsetY = stageBounds.top * density;
+      pixelUnit = density * stageBounds.width / scene.width;
+      viewWidth = canvas.width / pixelUnit;
+      viewHeight = canvas.height / pixelUnit;
+      viewX = -offsetX / pixelUnit;
+      viewY = -offsetY / pixelUnit;
+    }
+
+    function stamp(sprite, x, y, width, height, alpha) {
+      ctx.globalAlpha = clamp(alpha);
+      ctx.drawImage(sprite, x - width / 2, y - height / 2, width, height);
+    }
+
+    function drawSky(time, ambient) {
+      const reveal = .22 + .78 * ease(progress(time, 2.3, 6.2));
+      const total = portrait.matches ? 730 : skyDots.length;
+      for (let index = 0; index < total; index++) {
+        const dot = skyDots[index];
+        const x = viewX + dot.x * viewWidth + Math.sin(dot.phase + ambient * .23) * 6;
+        const y = viewY + (dot.y * viewHeight + ambient * dot.speed) % viewHeight;
+        const twinkle = .73 + .27 * Math.sin(dot.phase + ambient * 1.6);
+        const size = dot.size * (portrait.matches ? .82 : 1);
+        stamp(stars[dot.tint], x, y, size, size, dot.alpha * twinkle * reveal);
+      }
+    }
+
+    function drawFloor(time, ambient) {
+      const burst = ease(progress(time, 3.25, 4.05)) * (1 - .54 * ease(progress(time, 4.4, 6.6)));
+      const forming = ease(progress(time, 4.25, 6.7));
+      const scatter = ease(progress(time, 3.25, 5.1));
+      if (!burst && !forming) return;
+      const cx = scene.x;
+      const cy = scene.giftY - 5;
+      const width = scene.radius * (1.5 + 1.25 * forming);
+      stamp(reflected, cx, cy, width * 1.85, width * .35, forming * .62);
+      stamp(bloom, cx, cy - 3, width * .97, width * .14, burst * 1.1);
+      stamp(light, cx, cy - 5, width * .58, width * .1, burst * .53 + forming * .27);
+      for (const dot of floorDust) {
+        const angle = dot.angle + ambient * (.013 + .024 * dot.speed);
+        const radius = dot.radius * scene.radius * (.52 + 1.1 * scatter + 1.1 * forming);
+        const x = cx + Math.cos(angle) * radius;
+        const y = cy + Math.sin(angle) * radius * (.12 + forming * .05) + dot.height * (38 - 23 * forming);
+        const wave = Math.sin(dot.phase + ambient * dot.speed * 4);
+        const alpha = (.18 + .25 * wave ** 2) * (burst + .62 * forming) * (1 - .69 * dot.radius);
+        stamp(stars[dot.tint], x, y, dot.size, dot.size * .79, alpha);
+      }
+      const ring = ease(progress(time, 5.1, 7.4));
+      if (ring > 0) {
+        ctx.lineWidth = .8;
+        ctx.strokeStyle = "#e896ca";
+        for (let index = 0; index < 3; index++) {
+          const radius = scene.radius * (.22 + index * .25);
+          ctx.globalAlpha = ring * (.13 - index * .034);
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, radius, radius * .195, 0, 0, TAU);
+          ctx.stroke();
+        }
+      }
+    }
+
+    function spiralPoint(level, giftY) {
+      const angle = level * TAU * 3.25 + .42;
+      const radius = scene.radius * Math.sin(Math.PI * level ** .68) ** .83 * (1 - level * .42);
+      return [
+        scene.x + Math.cos(angle) * radius,
+        mix(giftY, scene.top + 18, level) + Math.sin(angle) * radius * .17
+      ];
+    }
+
+    function drawSpiral(time) {
+      if (time <= .94 || time >= 4.56) return;
+      const climb = 1 - (1 - progress(time, .94, 3.34)) ** 1.65;
+      const vanish = 1 - ease(progress(time, 3.29, 4.56));
+      const giftY = mix(scene.height * .565, scene.giftY - 14, ease(progress(time, .8, 2.22))) - 17;
+      const [x, y] = spiralPoint(climb, giftY);
+      const ignition = ease(progress(time, .94, 1.24));
+      ctx.globalAlpha = vanish * ignition * .75;
+      ctx.strokeStyle = gradient(scene.x, scene.top, scene.x, giftY, "#edc5df", "#a06999");
+      ctx.lineWidth = .9;
+      ctx.beginPath();
+      ctx.moveTo(...spiralPoint(0, giftY));
+      for (let step = 1; step <= 140; step++) {
+        ctx.lineTo(...spiralPoint(climb * step / 140, giftY));
+      }
+      ctx.stroke();
+      for (const dot of trails) {
+        const t = climb - dot.behind * .54;
+        if (t < 0) continue;
+        const [trailX, trailY] = spiralPoint(t, giftY);
+        const fade = (1 - dot.behind) ** 2.25 * vanish * ignition;
+        const fan = dot.behind * 25;
+        const px = trailX + dot.x * fan;
+        const py = trailY + dot.y * fan;
+        const size = 1.5 + 1.5 * (1 + Math.sin(dot.phase));
+        stamp(stars[1], px, py, size, size, fade);
+      }
+      stamp(bloom, x, y, 94, 81, ignition * vanish * .97);
+      stamp(light, x, y, 43, 43, ignition * vanish);
+      stamp(light, x, y, 111, 9, ignition * vanish * .43);
+    }
+
+    function drawTree(time, ambient) {
+      if (time <= 4.47) return;
+      const rising = progress(time, 4.47, 8.25);
+      const sway = Math.sin(ambient * .38) * .105;
+      const c = Math.cos(sway);
+      const s = Math.sin(sway);
+      const height = scene.base - scene.top;
+      const count = portrait.matches ? 12900 : branches.length;
+      for (let index = 0; index < 7; index++) {
+        const level = (index + 1) / 8;
+        const lift = ease(clamp((rising - (1 - level) * .67) * 2.7));
+        const width = scene.radius * (.24 + level * 1.43);
+        stamp(reflected, scene.x, scene.top + height * level, width, width * .72, lift * .20);
+      }
+      for (let index = 0; index < count; index++) {
+        const p = branches[index];
+        const depth = p.z * c + p.x * s;
+        const side = p.x * c - p.z * s;
+        const lift = ease(clamp((rising - (1 - p.level) * .66) * 2.94));
+        if (lift <= 0) continue;
+        const aimX = scene.x + scene.radius * side + Math.sin(p.level * 5.1) * 8;
+        const aimY = scene.top + height * (p.level + p.rise) + depth * scene.radius * .12;
+        const driftX = p.seedX * scene.radius * 1.6 * (1 - lift);
+        const driftY = p.seedZ * scene.radius * .14 * (1 - lift);
+        const x = mix(scene.x + side * scene.radius * 1.15, aimX, lift) + driftX;
+        const y = mix(scene.base + 21, aimY, lift) + driftY;
+        const twinkle = .8 + .2 * Math.sin(p.phase + ambient * (1.9 + p.size * .47));
+        const visibility = .57 + .43 * clamp(.63 + depth / Math.max(.09, p.level) * .64);
+        const alpha = p.alpha * twinkle * visibility * (.13 + .99 * lift);
+        const size = p.size * (.85 + .26 * p.level);
+        stamp(stars[p.tint], x, y, size, size * (1.12 + p.level * .28), alpha);
+      }
+      const traced = ease(progress(time, 7.7, 10.12));
+      if (traced <= 0) return;
+      for (let index = 4; index <= 580; index++) {
+        const level = index / 580;
+        if (level < 1 - traced) continue;
+        const angle = level * TAU * 6.12 + 1.04 + sway;
+        const radius = scene.radius * level ** .96 * .919;
+        const depth = Math.sin(angle);
+        const strength = clamp((depth + .24) / 1.24) * ease(clamp(level * 7));
+        const side = radius * Math.cos(angle);
+        const x = scene.x + side + Math.sin(level * 5.1) * 8;
+        const y = scene.top + height * level + depth * radius * .21 - side * .16;
+        stamp(bloom, x, y, 15 + 37 * level, 10 + 25 * level, strength * .27);
+        stamp(light, x, y, 6 + 19 * level, 5 + 11 * level, strength * .43);
+      }
+      for (const p of ribbon) {
+        if (p.t < 1 - traced) continue;
+        const angle = p.t * TAU * 6.12 + 1.04 + sway + p.turn * .2;
+        const radius = scene.radius * p.t ** .96 * (.905 + p.radius * .137);
+        const depth = Math.sin(angle);
+        const side = radius * Math.cos(angle);
+        const x = scene.x + side + Math.sin(p.t * 5.1) * 8;
+        const y = scene.top + height * p.t + depth * radius * .21 - side * .16 + p.y * (4 + 11 * p.t);
+        const facing = clamp((depth + .5) / 1.5) ** .9;
+        const pulse = .77 + .23 * Math.sin(p.phase + ambient * 3);
+        const alpha = p.alpha * pulse * (.053 + facing * .79) * (.15 + .85 * ease(clamp(p.t * 8)));
+        const size = p.size * (portrait.matches ? .94 : 1);
+        stamp(stars[p.tint], x, y, size, size, alpha);
+      }
+    }
+
+    function drawHeart(time, ambient) {
+      const arrival = ease(progress(time, 9.7, 11.17));
+      if (arrival <= 0) return;
+      const beat = 1 + .044 * Math.sin(ambient * 2.5);
+      const cx = scene.x;
+      const cy = scene.top - (portrait.matches ? 24 : 35);
+      const scale = scene.heart * beat;
+      stamp(bloom, cx, cy - 3, 110 * scale / 2, 89 * scale / 2, .43 * arrival);
+      stamp(light, cx, cy + 13 * scale, 29, 27, .45 * arrival);
+      for (const p of heart) {
+        const show = ease(clamp((arrival - p.reveal) * 2.15));
+        if (show <= 0) continue;
+        const x = cx + p.x * mix(.13, scale, show);
+        const y = cy + p.y * mix(.13, scale, show) + (1 - show) * 43;
+        const shimmer = .76 + .24 * Math.sin(p.phase + ambient * 4.2);
+        stamp(stars[p.tint], x, y, p.size, p.size, show * shimmer * p.alpha);
+      }
+    }
+
+    function polygon(fill, points) {
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.moveTo(...points[0]);
+      for (const point of points.slice(1)) ctx.lineTo(...point);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function gradient(x0, y0, x1, y1, a, b) {
+      const color = ctx.createLinearGradient(x0, y0, x1, y1);
+      color.addColorStop(0, a);
+      color.addColorStop(1, b);
+      return color;
+    }
+
+    function drawGift(time) {
+      const moving = ease(progress(time, .8, 2.22));
+      const opening = ease(progress(time, .92, 1.43)) * (1 - ease(progress(time, 3.05, 4.12)));
+      const x = scene.x;
+      const y = mix(scene.height * .565, scene.giftY + 5, moving);
+      const scale = mix(1.06, .61, moving) * (portrait.matches ? .85 : 1);
+      ctx.globalCompositeOperation = "source-over";
+      const conceal = ease(progress(time, 1.3, 2.09)) * (1 - ease(progress(time, 3.5, 4.46)));
+      ctx.globalAlpha = (.92 - .16 * moving) * (1 - .90 * conceal);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      polygon(gradient(-39, -30, 0, 26, "#c5adb8", "#806f83"), [[-39,-22],[0,-10],[0,25],[-39,13]]);
+      polygon(gradient(0, -17, 39, 20, "#f1dce3", "#9e899b"), [[0,-10],[39,-22],[39,13],[0,25]]);
+      polygon("#4e3146", [[-39,-22],[0,-35],[39,-22],[0,-10]]);
+      polygon(gradient(-26, -22, -15, 18, "#d98db2", "#9a567d"), [[-26,-18],[-17,-15],[-17,20],[-26,17]]);
+      polygon(gradient(16, -22, 26, 19, "#f2b5ce", "#bf739e"), [[17,-15],[26,-18],[26,17],[17,20]]);
+
+      ctx.translate(-4 * opening, -25 * opening);
+      ctx.rotate(-.15 * opening);
+      polygon(gradient(0, -41, 0, -16, "#fff3f4", "#d8becb"), [[-43,-30],[0,-44],[43,-30],[0,-17]]);
+      polygon(gradient(-43, -27, 0, -16, "#dfcbd4", "#a891a8"), [[-43,-30],[0,-17],[0,-5],[-43,-18]]);
+      polygon(gradient(0, -19, 43, -27, "#e5cbd6", "#c1a8b8"), [[0,-17],[43,-30],[43,-18],[0,-5]]);
+      polygon("#eaa9c7", [[-30,-26],[12,-40],[20,-37],[-22,-23],[-22,-12],[-30,-14]]);
+      polygon("#f3bfd2", [[-20,-37],[-12,-40],[30,-26],[30,-14],[22,-12],[22,-23]]);
+
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(0, -32);
+      ctx.bezierCurveTo(-11, -34, -30, -45, -24, -54);
+      ctx.bezierCurveTo(-16, -63, -3, -42, 0, -32);
+      ctx.bezierCurveTo(7, -46, 24, -62, 30, -54);
+      ctx.bezierCurveTo(39, -45, 11, -32, 0, -32);
+      ctx.strokeStyle = "#d689af";
+      ctx.lineWidth = 5.5;
+      ctx.stroke();
+      ctx.strokeStyle = "#fbcada";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(1, -32, 6, 3.2, -.13, 0, TAU);
+      ctx.fillStyle = "#e9a5c8";
+      ctx.fill();
+      ctx.restore();
+      ctx.globalCompositeOperation = "lighter";
+      stamp(bloom, x, y - 24 * scale, 130 * scale, 82 * scale, (.13 + .59 * opening) * (1 - conceal));
+      stamp(light, x, y - 24 * scale, 55 * scale, 36 * scale, opening * .68 * (1 - conceal));
+    }
+
+    function updateText(time) {
+      let last = 0;
+      for (let index = 1; index < lineAt.length; index++) {
+        if (time >= lineAt[index]) last = index;
+      }
+      if (last !== shownLine) {
+        lines.forEach((line, index) => {
+          line.classList.toggle("pending", index > last);
+          line.classList.toggle("current", index === last);
+        });
+        shownLine = last;
+      }
+      const starts = [10.6, 11.45, 11.8];
+      message.forEach((item, index) => {
+        const reveal = ease(progress(time, starts[index], starts[index] + 1.12));
+        item.style.opacity = reveal;
+        item.style.transform = `translateY(${.25 * (1 - reveal)}em)`;
+      });
+      const ready = time >= 11.45 && !reduced.matches;
+      if (ready !== replayReady) {
+        replay.classList.toggle("ready", ready);
+        replay.tabIndex = ready ? 0 : -1;
+        replayReady = ready;
+      }
+    }
+
+    function drawFrame(now) {
+      if (animationStart === null) animationStart = now;
+      const elapsed = (now - animationStart) / 1000;
+      const time = reduced.matches ? 16 : elapsed;
+      const ambient = reduced.matches ? 0 : elapsed;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(pixelUnit, 0, 0, pixelUnit, offsetX, offsetY);
+      ctx.globalCompositeOperation = "lighter";
+      drawSky(time, ambient);
+      drawFloor(time, ambient);
+      drawSpiral(time);
+      drawTree(time, ambient);
+      drawHeart(time, ambient);
+      drawGift(time);
+      updateText(time);
+      frameId = reduced.matches ? 0 : requestAnimationFrame(drawFrame);
+    }
+
+    function refresh() {
+      resize();
+      if (!frameId) frameId = requestAnimationFrame(drawFrame);
+    }
+
+    replay.addEventListener("click", () => {
+      animationStart = null;
+      replay.blur();
+    });
+    window.addEventListener("resize", refresh);
+    reduced.addEventListener("change", refresh);
+    refresh();
+  </script>
+</body>
+</html>
